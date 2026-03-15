@@ -61,6 +61,44 @@ export function displaySelectedDate() {
   });
 }
 
+export function addProjectModal(onAddProject) {
+  const sidebar = document.querySelector(".sidebar");
+  const addProjectBtn = document.querySelector(".add-project");
+  const addProjectPopup = document.querySelector(".add-project-popup");
+  const projectName = document.querySelector("#project-name");
+  const cancelBtn = document.querySelector(".add-project-cancel");
+  const submitBtn = document.querySelector(".add-project-submit");
+
+  function open() {
+    addProjectPopup.classList.add("active");
+  }
+
+  function close() {
+    addProjectPopup.reset();
+    submitBtn.disabled = true;
+    addProjectPopup.classList.remove("active");
+  }
+
+  projectName.addEventListener("input", () => {
+    const isEmpty = projectName.value.trim().length === 0;
+    submitBtn.disabled = isEmpty;
+  });
+
+  sidebar.addEventListener("click", (e) => {
+    if (e.target.closest(".add-project")) open();
+  });
+
+  addProjectPopup.addEventListener("submit", (e) => {
+    e.preventDefault();
+    onAddProject(projectName.value.trim());
+    close();
+  });
+
+  cancelBtn.addEventListener("click", close);
+
+  return { open, close };
+}
+
 export function renderProjectList(
   projects,
   selectedProjectId,

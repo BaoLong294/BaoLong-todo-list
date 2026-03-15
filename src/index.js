@@ -5,6 +5,7 @@ import { Task } from "./task.js";
 import { Project } from "./project.js";
 import {
   addTaskModal,
+  addProjectModal,
   displaySelectedDate,
   renderProjectList,
   renderProjectContent,
@@ -30,6 +31,22 @@ function createTask(data) {
 }
 
 const modal = addTaskModal(createTask);
+
+// CREATE NEW PROJECT
+function creatProject(name) {
+  const newProject = new Project(name);
+
+  const projects = getProjects();
+  projects.push(newProject);
+
+  setProjects(projects);
+  setSelectedProjectId(newProject.id);
+
+  saveData(getState());
+  updateUI();
+}
+
+const projectModal = addProjectModal(creatProject);
 
 // UPDATE SIDEBAR AND CONTENT UI FUNCTION
 function updateUI() {
