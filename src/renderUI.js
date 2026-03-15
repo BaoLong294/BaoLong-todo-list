@@ -60,6 +60,15 @@ export function addTaskModal(onAddTask) {
 
   cancelButton.addEventListener("click", close);
 
+  document.addEventListener("click", (e) => {
+    if (!addTaskPopup.classList.contains("active")) return;
+
+    const isInside = addTaskPopup.contains(e.target);
+    const isAddTaskBtn = e.target.closest(".sidebar-item.add-task");
+
+    if (!isInside && !isAddTaskBtn) close();
+  });
+
   return { open, close };
 }
 
@@ -107,6 +116,15 @@ export function addProjectModal(onAddProject) {
   });
 
   cancelBtn.addEventListener("click", close);
+
+  document.addEventListener("click", (e) => {
+    if (!addProjectPopup.classList.contains("active")) return;
+
+    const isInside = addProjectPopup.contains(e.target);
+    const isAddProjectBtn = e.target.closest(".add-project");
+
+    if (!isInside && !isAddProjectBtn) close();
+  });
 
   return { open, close };
 }
@@ -196,12 +214,58 @@ export function renderProjectContent(data, onTaskToggle) {
     taskList.appendChild(projectTask);
   });
 
-  taskList.addEventListener("change", (e) => {
+  contentWrapper.append(header, taskList);
+}
+
+export function taskInforPopup(task) {
+  const popup = document.querySelector(".task-infor-popup");
+  popup.classList.add("active");
+
+  const title = popup.querySelector(".task-infor-title");
+  const description = popup.querySelector(".task-infor-description");
+  const date = popup.querySelector(".task-infor-date");
+  const priority = popup.querySelector(".task-infor-priority");
+
+  title.textContent = task.title;
+  description.textContent = task.description.trim()
+    ? task.description
+    : "No description";
+  date.textContent = task.date || "No date";
+  priority.textContent = task.priority || "Priority 4";
+}
+
+export function bindTaskPopupEvents() {
+  const popup = document.querySelector(".task-infor-popup");
+  const closeBtn = popup.querySelector(".task-infor-close");
+
+  popup.addEventListener("click", (e) => {
+    if (e.target === popup) popup.classList.remove("active");
+  });
+
+  closeBtn.addEventListener("click", () => {
+    popup.classList.remove("active");
+  });
+}
+
+export function bindTaskEvents(onTaskToggle, onTaskTitleClick) {
+  const contentWrapper = document.querySelector(".content-wrapper");
+
+  contentWrapper.addEventListener("change", (e) => {
+    if (!e.target.matches(".task-checkbox")) return;
+
     const item = e.target.closest(".project-task");
     if (!item) return;
 
     onTaskToggle(item.dataset.taskId);
   });
 
-  contentWrapper.append(header, taskList);
+  contentWrapper.addEventListener("click", (e) => {
+    const title = e.target.closest(".task-title");
+    if (!title) return;
+
+    const item = title.closest(".project-task");
+    if (!item) return;
+
+    onTaskTitleClick(item.dataset.taskId);
+  });
 }

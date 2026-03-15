@@ -466,3 +466,58 @@ main .content-wrapper {
 .project-popup-action .add-project-submit:not(:disabled):hover {
   background-color: #995e00;
 }
+
+.task-infor-popup {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.2);
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.task-infor-popup.active {
+  display: flex;
+}
+
+.task-infor-popup .task-infor-content {
+  background-color: #fff;
+  width: 600px;
+  padding: 30px 25px;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.task-infor-popup .task-infor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.task-infor-header .task-infor-title {
+  font-size: 1rem;
+}
+
+.task-infor-header .task-infor-close {
+  border: none;
+  background-color: transparent;
+  font-weight: 300;
+  font-size: 1.5rem;
+  line-height: 0;
+  padding-bottom: 8px;
+  cursor: pointer;
+}
+
+.task-infor-content .task-infor-description {
+  font-size: 0.9rem;
+}
+
+.task-infor-content .task-infor-meta {
+  font-size: 0.9rem;
+  display: flex;
+  justify-content: space-between;
+  margin-right: 20px;
+}

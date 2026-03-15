@@ -4,13 +4,16 @@ import { loadData, saveData } from "./storage.js";
 import { Task } from "./task.js";
 import { Project } from "./project.js";
 import {
+  sidebarNavigation,
   addTaskModal,
   addProjectModal,
   displaySelectedDate,
   renderSidebarTabs,
   renderProjectList,
   renderProjectContent,
-  sidebarNavigation,
+  taskInforPopup,
+  bindTaskPopupEvents,
+  bindTaskEvents,
 } from "./renderUI.js";
 import {
   setProjects,
@@ -84,6 +87,14 @@ function toggleTaskComplete(taskId) {
   }
 }
 
+// CLICK TASK TITLE TO OPEN INFOR POPUP
+function clickTaskTitle(taskId) {
+  const allTasks = getProjects().flatMap((p) => p.tasks);
+  const taskClicked = allTasks.find((t) => t.id === taskId);
+
+  taskInforPopup(taskClicked);
+}
+
 // UPDATE SIDEBAR AND CONTENT UI FUNCTION
 function updateUI() {
   const projects = getProjects();
@@ -144,6 +155,8 @@ function initApp() {
 
   sidebarNavigation(handleViewChange);
   displaySelectedDate();
+  bindTaskEvents(toggleTaskComplete, clickTaskTitle);
+  bindTaskPopupEvents();
   updateUI();
 }
 

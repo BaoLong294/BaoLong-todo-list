@@ -61,83 +61,120 @@
       </symbol>
     </svg>
 
-    <div class="container">
-      <aside class="sidebar">
-        <div class="sidebar-logo">BaoLong Todo List</div>
-        <ul class="sidebar-list">
-          <li class="sidebar-item add-task">
-            <button>
-              <svg>
-                <use href="#add-icon"></use>
-              </svg>
-              <span>Add task</span>
-            </button>
-          </li>
-          <li class="sidebar-item" data-view="today">
-            <button>
-              <svg>
-                <use href="#today-icon"></use>
-              </svg>
-              <span>Today</span>
-            </button>
-          </li>
-          <li class="sidebar-item" data-view="completed">
-            <button>
-              <svg>
-                <use href="#completed-icon"></use>
-              </svg>
-              <span class="completed">Completed</span>
-            </button>
-          </li>
-        </ul>
+    <!doctype html>
+    <html lang="en">
+      <head>
+        <meta charset="UTF-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>BaoLong Todo List</title>
+      </head>
 
-        <ul class="sidebar-project">
-          <li class="project-header">
-            <p class="project-title">My Projects</p>
-            <button class="add-project">+</button>
-          </li>
-        </ul>
-      </aside>
-      <main class="content">
-        <div class="content-wrapper"></div>
-      </main>
-    </div>
+      <body>
+        <div class="container">
+          <aside class="sidebar">
+            <div class="sidebar-logo">BaoLong Todo List</div>
+            <ul class="sidebar-list">
+              <li class="sidebar-item add-task">
+                <button>
+                  <svg>
+                    <use href="#add-icon"></use>
+                  </svg>
+                  <span>Add task</span>
+                </button>
+              </li>
+              <li class="sidebar-item" data-view="today">
+                <button>
+                  <svg>
+                    <use href="#today-icon"></use>
+                  </svg>
+                  <span>Today</span>
+                </button>
+              </li>
+              <li class="sidebar-item" data-view="completed">
+                <button>
+                  <svg>
+                    <use href="#completed-icon"></use>
+                  </svg>
+                  <span class="completed">Completed</span>
+                </button>
+              </li>
+            </ul>
 
-    <form class="add-task-popup">
-      <input type="text" id="task-title" placeholder="Title" required />
-      <input type="text" id="task-description" placeholder="Description" />
-
-      <div class="task-action">
-        <div class="date-wrapper">
-          <span class="date-display">Date</span>
-          <input type="date" class="date-input" placeholder="Date" />
+            <ul class="sidebar-project">
+              <li class="project-header">
+                <p class="project-title">My Projects</p>
+                <button class="add-project">+</button>
+              </li>
+            </ul>
+          </aside>
+          <main class="content">
+            <div class="content-wrapper"></div>
+          </main>
         </div>
 
-        <div class="priority-wrapper">
-          <select class="task-priority">
-            <option value="" selected hidden>Priority</option>
-            <option value="Priority 1">Priority 1</option>
-            <option value="Priority 2">Priority 2</option>
-            <option value="Priority 3">Priority 3</option>
-            <option value="Priority 4">Priority 4</option>
-          </select>
+        <form class="add-task-popup">
+          <input type="text" id="task-title" placeholder="Title" required />
+          <input type="text" id="task-description" placeholder="Description" />
+
+          <div class="task-action">
+            <div class="date-wrapper">
+              <span class="date-display">Date</span>
+              <input type="date" class="date-input" placeholder="Date" />
+            </div>
+
+            <div class="priority-wrapper">
+              <select class="task-priority">
+                <option value="" selected hidden>Priority</option>
+                <option value="Priority 1">Priority 1</option>
+                <option value="Priority 2">Priority 2</option>
+                <option value="Priority 3">Priority 3</option>
+                <option value="Priority 4">Priority 4</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="popup-action">
+            <button class="cancel-button" type="button">Cancel</button>
+            <button class="add-task-button" type="submit" disabled>
+              Add task
+            </button>
+          </div>
+        </form>
+
+        <form class="add-project-popup">
+          <label for="project-name">Name</label>
+          <input type="text" id="project-name" required />
+
+          <div class="project-popup-action">
+            <button class="add-project-cancel" type="button">Cancel</button>
+            <button class="add-project-submit" type="submit" disabled>
+              Add
+            </button>
+          </div>
+        </form>
+
+        <div class="task-infor-popup">
+          <div class="task-infor-content">
+            <div class="task-infor-header">
+              <h1 class="task-infor-title"></h1>
+              <button type="button" class="task-infor-close">x</button>
+            </div>
+
+            <p class="task-infor-description"></p>
+
+            <div class="task-infor-meta">
+              <div>
+                <strong>Date:</strong> <span class="task-infor-date"></span>
+              </div>
+              <div>
+                <strong>Priority:</strong>
+                <span class="task-infor-priority"></span>
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
-
-      <div class="popup-action">
-        <button class="cancel-button" type="button">Cancel</button>
-        <button class="add-task-button" type="submit" disabled>Add task</button>
-      </div>
-    </form>
-
-    <form class="add-project-popup">
-      <label for="project-name">Name</label>
-      <input type="text" id="project-name" required />
-
-      <div class="project-popup-action">
-        <button class="add-project-cancel" type="button">Cancel</button>
-        <button class="add-project-submit" type="submit" disabled>Add</button>
-      </div>
-    </form>
+      </body>
+    </html>
   </body>
 </html>
