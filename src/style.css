@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Noto Sans";
-  src: url("./fonts/NotoSans-VariableFont_wdth,wght.ttf") format("truetype");
+  src: url("./fonts/NotoSans-VariableFont_wdth\,wght.ttf") format("truetype");
   font-weight: 400 700;
   font-style: normal;
 }
@@ -84,18 +84,19 @@
 .sidebar-list .add-task button {
   font-weight: 600;
   color: rgb(168, 95, 0);
-  padding: 7px 4px;
+  padding: 7px 8px;
 }
 
 .sidebar-item svg {
   width: 24px;
+  height: 24px;
   color: rgb(102, 102, 102);
 }
 
 .sidebar-list .add-task svg {
-  width: 30px;
-  fill: rgb(168, 95, 0);
-  color: rgb(255, 255, 255);
+  width: 24px;
+  height: 24px;
+  color: rgb(168, 95, 0);
 }
 
 .sidebar .sidebar-project {
@@ -146,6 +147,7 @@
 
 .sidebar-project .project-item svg {
   width: 18px;
+  height: 18px;
   color: rgb(102, 102, 102);
 }
 
@@ -162,7 +164,7 @@
   padding: 4px;
   line-height: 0px;
   margin-left: auto;
-  fill: rgb(209, 69, 59);
+  color: rgb(209, 69, 59);
   border-radius: 3px;
   opacity: 0;
   transition: opacity 0.3s;
@@ -174,6 +176,12 @@
 
 .project-item .delete-project:hover {
   background-color: #e6e3dc;
+}
+
+.project-item .delete-project svg {
+  width: 18px;
+  height: 18px;
+  color: inherit;
 }
 
 main {
@@ -529,6 +537,7 @@ main .content-wrapper {
 
 .task-infor-header .task-infor-project-name {
   display: flex;
+  align-items: center;
   font-size: 0.9rem;
   font-weight: 600;
   color: rgb(102, 102, 102);
@@ -536,6 +545,8 @@ main .content-wrapper {
 
 .task-infor-project-name svg {
   width: 15px;
+  height: 15px;
+  color: rgb(102, 102, 102);
 }
 
 .task-infor-header .task-infor-close {
