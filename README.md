@@ -4,6 +4,10 @@
 
 BaoLong Todo List is a task management web application built as part of The Odin Project. The main purpose of this project is to practice building a larger front-end application with modular JavaScript, local storage, and dynamic DOM rendering. Users can create projects, add tasks, mark tasks as completed, view tasks due today, inspect task details in a popup, and delete projects.
 
+## Live Demo
+
+[View Live Demo](https://baolong294.github.io/BaoLong-todo-list/)
+
 ## Project Goal
 
 - Apply and strengthen knowledge of HTML to structure a multi-section user interface.
