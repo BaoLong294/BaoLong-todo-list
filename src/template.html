@@ -2,10 +2,60 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Webpack Starter</title>
+    <title>BaoLong Todo List</title>
   </head>
+
   <body>
-    <div id="content"></div>
+    <div class="container">
+      <aside class="sidebar">
+        <div class="sidebar-logo">BaoLong Todo List</div>
+        <ul class="sidebar-list">
+          <li class="sidebar-item add-project">
+            <button>
+              <svg>
+                <use href="./assets/icons.svg#add-icon"></use>
+              </svg>
+              <span>Add task</span>
+            </button>
+          </li>
+          <li class="sidebar-item">
+            <button>
+              <svg>
+                <use href="./assets/icons.svg#today-icon"></use>
+              </svg>
+              <span>Today</span>
+            </button>
+          </li>
+          <li class="sidebar-item">
+            <button>
+              <svg>
+                <use href="./assets/icons.svg#upcoming-icon"></use>
+              </svg>
+              <span>Upcoming</span>
+            </button>
+          </li>
+          <li class="sidebar-item">
+            <button>
+              <svg>
+                <use href="./assets/icons.svg#completed-icon"></use>
+              </svg>
+              <span>Completed</span>
+            </button>
+          </li>
+        </ul>
+
+        <ul class="sidebar-project">
+          <li class="project-header">
+            <p class="project-title">My Projects</p>
+            <button class="add-project">+</button>
+          </li>
+        </ul>
+      </aside>
+      <main class="content">
+        <div class="content-wrapper"></div>
+      </main>
+    </div>
   </body>
 </html>
