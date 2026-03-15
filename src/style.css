@@ -65,6 +65,15 @@
   background-color: #f4f1eb;
 }
 
+.sidebar-list .sidebar-item.selected {
+  background-color: #fff3d6;
+  border-radius: 5px;
+}
+
+.sidebar-list .sidebar-item.selected button:hover {
+  background-color: #fff3d6;
+}
+
 .sidebar-list .add-task button {
   font-weight: 600;
   color: rgb(168, 95, 0);
@@ -165,14 +174,69 @@ main .content-wrapper {
   list-style: none;
 }
 
+.project-task-list label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
 .project-task-list .project-task {
   padding-bottom: 12px;
   margin-bottom: 12px;
   border-bottom: 1px solid #eeeeee;
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
-.project-task p {
+.project-task .task-checkbox {
+  position: absolute;
+  opacity: 0;
+  height: 0;
+  width: 0;
+}
+
+.project-task .checkmark {
+  height: 20px;
+  width: 20px;
+  border: 1px solid #ccc;
+  border-radius: 50%;
+  position: relative;
+  transition: all 0.15s ease-in-out;
+}
+
+.project-task .checkmark:hover::after {
+  content: "L";
+  transform: scaleX(-1) rotate(-45deg);
+  color: #ccc;
+  position: absolute;
+  font-size: 13px;
+  left: 6px;
+  bottom: 1px;
+}
+
+.project-task .task-checkbox:checked ~ .checkmark {
+  border-color: #000;
+}
+
+.project-task .task-checkbox:checked ~ .checkmark::after {
+  content: "L";
+  transform: scaleX(-1) rotate(-45deg);
+  color: #000;
+  position: absolute;
+  font-size: 13px;
+  left: 6px;
+  bottom: 1px;
+}
+
+.project-task .task-title {
   font-size: 0.8rem;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
 }
 
 .add-task-popup {

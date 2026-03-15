@@ -11,4 +11,8 @@ export class Task {
     this.priority = priority;
     this.completed = false;
   }
+
+  toggleStatus() {
+    this.completed = !this.completed;
+  }
 }

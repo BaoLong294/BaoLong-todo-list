@@ -1,5 +1,17 @@
 import { getRelativeDate } from "./date.js";
 
+export function sidebarNavigation(onViewChange) {
+  const sidebarList = document.querySelector(".sidebar-list");
+
+  sidebarList.addEventListener("click", (e) => {
+    const item = e.target.closest(".sidebar-item[data-view]");
+
+    if (!item) return;
+
+    onViewChange(item.dataset.view);
+  });
+}
+
 export function addTaskModal(onAddTask) {
   const addTaskSidebarButton = document.querySelector(".sidebar-item.add-task");
   const addTaskPopup = document.querySelector(".add-task-popup");
@@ -99,6 +111,14 @@ export function addProjectModal(onAddProject) {
   return { open, close };
 }
 
+export function renderSidebarTabs(currentView) {
+  const tabs = document.querySelectorAll(".sidebar-item[data-view]");
+
+  tabs.forEach((tab) => {
+    tab.classList.toggle("selected", tab.dataset.view === currentView);
+  });
+}
+
 export function renderProjectList(
   projects,
   selectedProjectId,
@@ -142,29 +162,45 @@ export function renderProjectList(
   });
 }
 
-export function renderProjectContent(project) {
-  if (!project) return;
+export function renderProjectContent(data, onTaskToggle) {
+  if (!data) return;
 
   const contentWrapper = document.querySelector(".content-wrapper");
-
   contentWrapper.innerHTML = "";
 
   const header = document.createElement("h1");
   header.classList.add("content-project-header");
-  header.textContent = project.name;
+  header.textContent = data.name;
 
   const taskList = document.createElement("ul");
   taskList.classList.add("project-task-list");
 
-  project.tasks.forEach((task) => {
+  data.tasks.forEach((task) => {
     const projectTask = document.createElement("li");
     projectTask.classList.add("project-task");
+    projectTask.dataset.taskId = task.id;
+
+    const isChecked = task.completed ? "checked" : "";
 
     projectTask.innerHTML = `
-      <p>${task.title}</p>
+        <label>
+          <input type="checkbox" class="task-checkbox" ${isChecked}>
+          <span class="checkmark"></span>
+        </label>
+        
+        <button type="button" class="task-title">
+          ${task.title}
+        </button>
     `;
 
     taskList.appendChild(projectTask);
+  });
+
+  taskList.addEventListener("change", (e) => {
+    const item = e.target.closest(".project-task");
+    if (!item) return;
+
+    onTaskToggle(item.dataset.taskId);
   });
 
   contentWrapper.append(header, taskList);

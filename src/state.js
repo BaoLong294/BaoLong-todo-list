@@ -4,6 +4,7 @@ import { Task } from "./task.js";
 const state = {
   projects: [],
   selectedProjectId: null,
+  currentView: "project",
 };
 
 export function setProjects(projects) {
@@ -52,9 +53,18 @@ export function getSelectedProject() {
   );
 }
 
+export function setCurrentView(view) {
+  state.currentView = view;
+}
+
+export function getCurrentView() {
+  return state.currentView;
+}
+
 export function getState() {
   return {
     projects: state.projects,
     selectedProjectId: state.selectedProjectId,
+    currentView: state.currentView,
   };
 }

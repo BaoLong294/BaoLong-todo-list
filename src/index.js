@@ -7,8 +7,10 @@ import {
   addTaskModal,
   addProjectModal,
   displaySelectedDate,
+  renderSidebarTabs,
   renderProjectList,
   renderProjectContent,
+  sidebarNavigation,
 } from "./renderUI.js";
 import {
   setProjects,
@@ -16,21 +18,37 @@ import {
   getProjects,
   getSelectedProjectId,
   getSelectedProject,
+  setCurrentView,
+  getCurrentView,
   getState,
 } from "./state.js";
+
+// HANDLE SIDEBAR TAB
+function handleViewChange(view) {
+  setCurrentView(view);
+
+  if (view === "completed" || view === "today") {
+    setSelectedProjectId(null);
+  }
+
+  updateUI();
+}
 
 // CREATE NEW TASK
 function createTask(data) {
   const newTask = new Task(data);
   const selectedProject = getSelectedProject();
-  selectedProject.addTask(newTask);
 
-  saveData(getState());
-
-  renderProjectContent(selectedProject);
+  if (selectedProject) {
+    selectedProject.addTask(newTask);
+    saveData(getState());
+    updateUI();
+  } else {
+    alert("Please select a project first to add a task!");
+  }
 }
 
-const modal = addTaskModal(createTask);
+const taskModal = addTaskModal(createTask);
 
 // CREATE NEW PROJECT
 function creatProject(name) {
@@ -41,6 +59,7 @@ function creatProject(name) {
 
   setProjects(projects);
   setSelectedProjectId(newProject.id);
+  setCurrentView("project");
 
   saveData(getState());
   updateUI();
@@ -48,17 +67,54 @@ function creatProject(name) {
 
 const projectModal = addProjectModal(creatProject);
 
+// TOGGLE TO COMPLETE TASK
+function toggleTaskComplete(taskId) {
+  const projects = getProjects();
+  let taskToToggle = null;
+
+  projects.forEach((p) => {
+    const found = p.tasks.find((t) => t.id === taskId);
+    if (found) taskToToggle = found;
+  });
+
+  if (taskToToggle) {
+    taskToToggle.toggleStatus();
+    saveData(getState());
+    setTimeout(updateUI, 300);
+  }
+}
+
 // UPDATE SIDEBAR AND CONTENT UI FUNCTION
 function updateUI() {
-  renderProjectList(getProjects(), getSelectedProjectId(), onProjectSelect);
+  const projects = getProjects();
+  const currentView = getCurrentView();
+  const selectedId = getSelectedProjectId();
+  const seletedProject = getSelectedProject();
 
-  const selectedProject = getSelectedProject();
-  if (selectedProject) {
-    renderProjectContent(selectedProject);
+  renderSidebarTabs(currentView);
+  renderProjectList(projects, selectedId, onProjectSelect);
+
+  if (currentView === "completed") {
+    const allCompletedTasks = projects
+      .flatMap((p) => p.tasks)
+      .filter((t) => t.completed);
+    renderProjectContent(
+      { name: "Completed", tasks: allCompletedTasks },
+      toggleTaskComplete,
+    );
+  } else if (currentView === "today") {
+    renderProjectContent({ name: "Today", tasks: [] }, toggleTaskComplete);
+  } else {
+    const incompletedTask = seletedProject.tasks.filter((t) => !t.completed);
+    renderProjectContent(
+      { name: seletedProject.name, tasks: incompletedTask },
+      toggleTaskComplete,
+    );
   }
 }
 
 function onProjectSelect(projectId) {
+  setCurrentView("project");
   setSelectedProjectId(projectId);
   saveData(getState());
   updateUI();
@@ -86,8 +142,8 @@ function initApp() {
   setProjects(data.projects);
   setSelectedProjectId(data.selectedProjectId);
 
+  sidebarNavigation(handleViewChange);
   displaySelectedDate();
-
   updateUI();
 }
 
