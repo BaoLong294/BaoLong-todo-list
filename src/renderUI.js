@@ -161,16 +161,11 @@ export function renderProjectList(
     }
 
     projectItem.innerHTML = `
-      <button>
-        <!--       
-           <svg>
-                <use href="./assets/icons.svg#hashtag-icon"></use>
-              </svg>       
-            -->
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 8.25h15m-16.5 7.5h15m-1.8-13.5-3.9 19.5m-2.1-19.5-3.9 19.5" />
-            </svg>
-            <span>${project.name}</span>
+      <button>    
+         <svg>
+            <use href="./assets/icons.svg#hashtag-icon"></use>
+         </svg>
+         <span>${project.name}</span>
       </button>
     `;
 
@@ -180,7 +175,11 @@ export function renderProjectList(
   });
 }
 
-export function renderProjectContent(data, onTaskToggle) {
+export function renderProjectContent(
+  data,
+  onTaskToggle,
+  showProjectName = false,
+) {
   if (!data) return;
 
   const contentWrapper = document.querySelector(".content-wrapper");
@@ -209,6 +208,12 @@ export function renderProjectContent(data, onTaskToggle) {
         <button type="button" class="task-title">
           ${task.title}
         </button>
+        
+        ${
+          showProjectName
+            ? `<span class="task-project-name"> ${task.projectName} #</span>`
+            : ""
+        }
     `;
 
     taskList.appendChild(projectTask);
@@ -221,11 +226,13 @@ export function taskInforPopup(task) {
   const popup = document.querySelector(".task-infor-popup");
   popup.classList.add("active");
 
+  const projectName = popup.querySelector(".task-infor-project-name p");
   const title = popup.querySelector(".task-infor-title");
   const description = popup.querySelector(".task-infor-description");
   const date = popup.querySelector(".task-infor-date");
   const priority = popup.querySelector(".task-infor-priority");
 
+  projectName.textContent = task.projectName;
   title.textContent = task.title;
   description.textContent = task.description.trim()
     ? task.description

@@ -239,6 +239,12 @@ main .content-wrapper {
   cursor: pointer;
 }
 
+.project-task .task-project-name {
+  font-size: 0.7rem;
+  color: rgb(102, 102, 102);
+  margin-left: auto;
+}
+
 .add-task-popup {
   display: none;
   padding: 20px;
@@ -484,40 +490,57 @@ main .content-wrapper {
 .task-infor-popup .task-infor-content {
   background-color: #fff;
   width: 600px;
-  padding: 30px 25px;
   border-radius: 14px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
 }
 
-.task-infor-popup .task-infor-header {
+.task-infor-content .task-infor-header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  padding: 15px;
+  border-bottom: 1px solid #eeeeee;
 }
 
-.task-infor-header .task-infor-title {
-  font-size: 1rem;
+.task-infor-header .task-infor-project-name {
+  display: flex;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: rgb(102, 102, 102);
+}
+
+.task-infor-project-name svg {
+  width: 15px;
 }
 
 .task-infor-header .task-infor-close {
   border: none;
   background-color: transparent;
+  color: rgb(102, 102, 102);
   font-weight: 300;
   font-size: 1.5rem;
   line-height: 0;
-  padding-bottom: 8px;
+  padding-bottom: 5px;
   cursor: pointer;
 }
 
-.task-infor-content .task-infor-description {
+.task-infor-content .task-infor-body {
+  padding: 15px 25px 15px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.task-infor-body .task-infor-title {
+  font-size: 1.3rem;
+}
+
+.task-infor-body .task-infor-description {
   font-size: 0.9rem;
 }
 
-.task-infor-content .task-infor-meta {
+.task-infor-body .task-infor-meta {
   font-size: 0.9rem;
   display: flex;
   justify-content: space-between;
-  margin-right: 20px;
 }

@@ -1,5 +1,6 @@
 import "./style.css";
 
+import { isToday, parseISO } from "date-fns";
 import { loadData, saveData } from "./storage.js";
 import { Task } from "./task.js";
 import { Project } from "./project.js";
@@ -34,16 +35,19 @@ function handleViewChange(view) {
     setSelectedProjectId(null);
   }
 
+  saveData(getState());
   updateUI();
 }
 
 // CREATE NEW TASK
 function createTask(data) {
-  const newTask = new Task(data);
   const selectedProject = getSelectedProject();
 
   if (selectedProject) {
+    const newTask = new Task({ ...data, projectName: selectedProject.name });
+
     selectedProject.addTask(newTask);
+
     saveData(getState());
     updateUI();
   } else {
@@ -109,12 +113,22 @@ function updateUI() {
     const allCompletedTasks = projects
       .flatMap((p) => p.tasks)
       .filter((t) => t.completed);
+
     renderProjectContent(
       { name: "Completed", tasks: allCompletedTasks },
       toggleTaskComplete,
     );
   } else if (currentView === "today") {
-    renderProjectContent({ name: "Today", tasks: [] }, toggleTaskComplete);
+    const allTodayTasks = projects
+      .flatMap((p) => p.tasks)
+      .filter((t) => t.date && isToday(parseISO(t.date)) && !t.completed);
+
+    renderProjectContent(
+      { name: "Today", tasks: allTodayTasks },
+      toggleTaskComplete,
+      true,
+    );
+    // sua [] thanh allTodayTasks
   } else {
     const incompletedTask = seletedProject.tasks.filter((t) => !t.completed);
     renderProjectContent(
@@ -138,10 +152,16 @@ function initApp() {
   if (!data) {
     const welcome = new Project("Welcome");
     welcome.addTask(
-      new Task({ title: "Click Add task button to create task" }),
+      new Task({
+        title: "Click Add task button to create task",
+        projectName: welcome.name,
+      }),
     );
     welcome.addTask(
-      new Task({ title: "Tick the checkbox if you have completed the task" }),
+      new Task({
+        title: "Tick the checkbox if you have completed the task",
+        projectName: welcome.name,
+      }),
     );
 
     setProjects([welcome]);
@@ -152,6 +172,7 @@ function initApp() {
 
   setProjects(data.projects);
   setSelectedProjectId(data.selectedProjectId);
+  setCurrentView(data.currentView ?? "project");
 
   sidebarNavigation(handleViewChange);
   displaySelectedDate();

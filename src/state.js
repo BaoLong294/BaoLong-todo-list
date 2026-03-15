@@ -24,6 +24,7 @@ export function setProjects(projects) {
         description: t.description,
         date: t.date,
         priority: t.priority,
+        projectName: t.projectName,
       });
       task.id = t.id;
       task.completed = t.completed ?? false;
