@@ -1,0 +1,62 @@
+export function renderProjectList(projects, selectedProjectId) {
+  const sidebarProject = document.querySelector(".sidebar-project");
+
+  sidebarProject.innerHTML = `
+    <li class="sidebar-project-header">
+        <p class="project-title">My Projects</p>
+        <button class="add-project">+</button>
+    </li>
+  `;
+
+  projects.forEach((project) => {
+    const projectItem = document.createElement("li");
+    projectItem.classList.add("project-item");
+
+    projectItem.dataset.projectId = project.id;
+    if (project.id === selectedProjectId) {
+      projectItem.classList.add("selected");
+    }
+
+    projectItem.innerHTML = `
+      <button>
+        <!--       
+           <svg>
+                <use href="./assets/icons.svg#hashtag-icon"></use>
+              </svg>       
+            -->
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 8.25h15m-16.5 7.5h15m-1.8-13.5-3.9 19.5m-2.1-19.5-3.9 19.5" />
+            </svg>
+            <span>${project.name}</span>
+      </button>
+    `;
+
+    sidebarProject.appendChild(projectItem);
+  });
+}
+
+export function renderProjectContent(project) {
+  const contentWrapper = document.querySelector(".content-wrapper");
+
+  contentWrapper.innerHTML = "";
+
+  const header = document.createElement("h1");
+  header.classList.add("content-project-header");
+  header.textContent = project.name;
+
+  const taskList = document.createElement("ul");
+  taskList.classList.add("project-task-list");
+
+  project.tasks.forEach((task) => {
+    const projectTask = document.createElement("li");
+    projectTask.classList.add("project-task");
+
+    projectTask.innerHTML = `
+      <p>${task.title}</p>
+    `;
+
+    taskList.appendChild(projectTask);
+  });
+
+  contentWrapper.append(header, taskList);
+}
