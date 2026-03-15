@@ -1,10 +1,36 @@
+import { Project } from "./project.js";
+import { Task } from "./task.js";
+
 const state = {
   projects: [],
   selectedProjectId: null,
 };
 
 export function setProjects(projects) {
-  state.projects = Array.isArray(projects) ? projects : [];
+  if (!projects) {
+    state.projects = [];
+    return;
+  }
+
+  state.projects = projects.map((p) => {
+    const project = new Project(p.name);
+
+    project.id = p.id;
+
+    project.tasks = p.tasks.map((t) => {
+      const task = new Task({
+        title: t.title,
+        description: t.description,
+        date: t.date,
+        priority: t.priority,
+      });
+      task.id = t.id;
+      task.completed = t.completed ?? false;
+      return task;
+    });
+
+    return project;
+  });
 }
 
 export function getProjects() {

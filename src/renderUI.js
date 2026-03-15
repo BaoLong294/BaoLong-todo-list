@@ -1,3 +1,66 @@
+import { getRelativeDate } from "./date.js";
+
+export function addTaskModal(onAddTask) {
+  const addTaskSidebarButton = document.querySelector(".sidebar-item.add-task");
+  const addTaskPopup = document.querySelector(".add-task-popup");
+  const taskTitle = document.querySelector("#task-title");
+  const taskDescription = document.querySelector("#task-description");
+  const dateDisplay = document.querySelector(".date-display");
+  const dateInput = document.querySelector(".date-input");
+  const prioritySelect = document.querySelector(".task-priority");
+  const cancelButton = document.querySelector(".cancel-button");
+  const addTaskButton = document.querySelector(".add-task-button");
+
+  function open() {
+    addTaskPopup.classList.add("active");
+  }
+
+  function close() {
+    addTaskPopup.reset();
+
+    dateDisplay.textContent = "Date";
+    prioritySelect.value = "";
+    addTaskButton.disabled = true;
+
+    addTaskPopup.classList.remove("active");
+  }
+
+  addTaskSidebarButton.addEventListener("click", open);
+
+  taskTitle.addEventListener("input", () => {
+    const isEmpty = taskTitle.value.trim().length === 0;
+    addTaskButton.disabled = isEmpty;
+  });
+
+  addTaskPopup.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const data = {
+      title: taskTitle.value,
+      description: taskDescription.value,
+      date: dateInput.value,
+      priority: prioritySelect.value,
+    };
+
+    onAddTask(data);
+    close();
+  });
+
+  cancelButton.addEventListener("click", close);
+
+  return { open, close };
+}
+
+export function displaySelectedDate() {
+  const dateDisplay = document.querySelector(".date-display");
+  const dateInput = document.querySelector(".date-input");
+
+  dateInput.addEventListener("change", () => {
+    const selectedDate = dateInput.value;
+    dateDisplay.textContent = getRelativeDate(selectedDate);
+  });
+}
+
 export function renderProjectList(
   projects,
   selectedProjectId,
