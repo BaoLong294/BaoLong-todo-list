@@ -141,6 +141,7 @@ export function renderProjectList(
   projects,
   selectedProjectId,
   onProjectSelect,
+  onProjectDelete,
 ) {
   const sidebarProject = document.querySelector(".sidebar-project");
 
@@ -161,15 +162,26 @@ export function renderProjectList(
     }
 
     projectItem.innerHTML = `
-      <button>    
+      <button>     
          <svg>
-            <use href="./assets/icons.svg#hashtag-icon"></use>
+            <use href="#hashtag-icon"></use>
          </svg>
          <span>${project.name}</span>
+         <div class="delete-project">     
+	         <svg>
+             <use href="#delete-icon"></use>
+	         </svg> 
+         </div>
       </button>
     `;
 
     projectItem.addEventListener("click", () => onProjectSelect(project.id));
+
+    const deleteBtn = projectItem.querySelector(".delete-project");
+    deleteBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      onProjectDelete(project.id);
+    });
 
     sidebarProject.appendChild(projectItem);
   });

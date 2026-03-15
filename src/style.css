@@ -49,7 +49,6 @@
 .sidebar-project .project-item button {
   font-size: 0.9rem;
   width: 100%;
-  padding: 7px;
   border: none;
   border-radius: 5px;
   cursor: pointer;
@@ -58,6 +57,14 @@
   align-items: center;
   background-color: transparent;
   transition: all 0.15s;
+}
+
+.sidebar-list .sidebar-item button {
+  padding: 8px;
+}
+
+.sidebar-project .project-item button {
+  padding: 4px 8px;
 }
 
 .sidebar-list .sidebar-item button:hover,
@@ -149,6 +156,24 @@
 
 .sidebar-project .project-item.selected button:hover {
   background-color: #fff3d6;
+}
+
+.project-item .delete-project {
+  padding: 4px;
+  line-height: 0px;
+  margin-left: auto;
+  fill: rgb(209, 69, 59);
+  border-radius: 3px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.project-item:hover .delete-project {
+  opacity: 1;
+}
+
+.project-item .delete-project:hover {
+  background-color: #e6e3dc;
 }
 
 main {

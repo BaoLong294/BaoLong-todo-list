@@ -1,6 +1,5 @@
 import "./style.css";
 
-import { isToday, parseISO } from "date-fns";
 import { loadData, saveData } from "./storage.js";
 import { Task } from "./task.js";
 import { Project } from "./project.js";
@@ -26,6 +25,7 @@ import {
   getCurrentView,
   getState,
 } from "./state.js";
+import { isToday, parseISO } from "date-fns";
 
 // HANDLE SIDEBAR TAB
 function handleViewChange(view) {
@@ -74,6 +74,27 @@ function creatProject(name) {
 
 const projectModal = addProjectModal(creatProject);
 
+// DELETE PROJECT
+function deleteProject(projectId) {
+  const projects = getProjects();
+  const projectUpdate = projects.filter((project) => project.id !== projectId);
+
+  setProjects(projectUpdate);
+
+  if (projectId === getSelectedProjectId()) {
+    if (projectUpdate.length > 0) {
+      setSelectedProjectId(projectUpdate[0].id);
+      setCurrentView("project");
+    } else {
+      setSelectedProjectId(null);
+      setCurrentView("today");
+    }
+  }
+
+  saveData(getState());
+  updateUI();
+}
+
 // TOGGLE TO COMPLETE TASK
 function toggleTaskComplete(taskId) {
   const projects = getProjects();
@@ -104,10 +125,10 @@ function updateUI() {
   const projects = getProjects();
   const currentView = getCurrentView();
   const selectedId = getSelectedProjectId();
-  const seletedProject = getSelectedProject();
+  const selectedProject = getSelectedProject();
 
   renderSidebarTabs(currentView);
-  renderProjectList(projects, selectedId, onProjectSelect);
+  renderProjectList(projects, selectedId, onProjectSelect, deleteProject);
 
   if (currentView === "completed") {
     const allCompletedTasks = projects
@@ -128,11 +149,10 @@ function updateUI() {
       toggleTaskComplete,
       true,
     );
-    // sua [] thanh allTodayTasks
   } else {
-    const incompletedTask = seletedProject.tasks.filter((t) => !t.completed);
+    const incompletedTask = selectedProject.tasks.filter((t) => !t.completed);
     renderProjectContent(
-      { name: seletedProject.name, tasks: incompletedTask },
+      { name: selectedProject.name, tasks: incompletedTask },
       toggleTaskComplete,
     );
   }
