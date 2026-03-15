@@ -37,9 +37,19 @@ if (!data) {
 setProjects(data.projects);
 setSelectedProjectId(data.selectedProjectId);
 
-renderProjectList(getProjects(), getSelectedProjectId());
-
-const selectedProject = getSelectedProject();
-if (selectedProject) {
-  renderProjectContent(selectedProject);
+function onProjectSelect(projectId) {
+  setSelectedProjectId(projectId);
+  saveData(getState());
+  updateUI();
 }
+
+function updateUI() {
+  renderProjectList(getProjects(), getSelectedProjectId(), onProjectSelect);
+
+  const selectedProject = getSelectedProject();
+  if (selectedProject) {
+    renderProjectContent(selectedProject);
+  }
+}
+
+updateUI();

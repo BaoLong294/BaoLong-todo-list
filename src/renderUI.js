@@ -1,4 +1,8 @@
-export function renderProjectList(projects, selectedProjectId) {
+export function renderProjectList(
+  projects,
+  selectedProjectId,
+  onProjectSelect,
+) {
   const sidebarProject = document.querySelector(".sidebar-project");
 
   sidebarProject.innerHTML = `
@@ -31,11 +35,15 @@ export function renderProjectList(projects, selectedProjectId) {
       </button>
     `;
 
+    projectItem.addEventListener("click", () => onProjectSelect(project.id));
+
     sidebarProject.appendChild(projectItem);
   });
 }
 
 export function renderProjectContent(project) {
+  if (!project) return;
+
   const contentWrapper = document.querySelector(".content-wrapper");
 
   contentWrapper.innerHTML = "";
